@@ -1,0 +1,25 @@
+[project]
+name = "moodlint-mcp"
+version = "0.1.0"
+description = "MCP server for Moodle IP Paris (read-only): courses and documents, CAS login via .env"
+authors = [
+    { name = "Flotealy" }
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "mcp>=2.3.0",
+    "moodlint",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+moodlint-mcp = "moodlint_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+moodlint = { git = "https://github.com/INT-Scripts/int-libraries.git", subdirectory = "packages/moodlint" }
+casint = { git = "https://github.com/INT-Scripts/int-libraries.git", subdirectory = "packages/casint" }
